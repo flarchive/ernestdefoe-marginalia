@@ -1,0 +1,87 @@
+{
+    "name": "ernestdefoe/marginalia",
+    "description": "Marginalia — highlight passages in posts and Syllabus lessons in color, keep private notes, bookmark posts and lessons, and find it all again on your own highlights page. Public marks glow where readers agree.",
+    "type": "flarum-extension",
+    "keywords": [
+        "flarum",
+        "highlights",
+        "annotations",
+        "notes",
+        "bookmarks",
+        "syllabus"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Ernestdefoe",
+            "email": "ernestdefoe@gmail.com"
+        }
+    ],
+    "support": {
+        "forum": "https://discuss.flarum.org/d/39848-marginalia-highlight-a-passage-privately-or-publicly-built-using-ai"
+    },
+    "require": {
+        "php": "^8.3",
+        "flarum/core": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "ErnestDefoe\\Marginalia\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ErnestDefoe\\Marginalia\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "flarum-extension": {
+            "title": "Marginalia",
+            "category": "feature",
+            "icon": {
+                "name": "fas fa-highlighter",
+                "backgroundColor": "#d97706",
+                "color": "#fff"
+            },
+            "optional-dependencies": [
+                "ernestdefoe/syllabus",
+                "ernestdefoe/verbatim",
+                "flarum/gdpr"
+            ]
+        }
+    },
+    "require-dev": {
+        "flarum/phpstan": "^2.0",
+        "flarum/testing": "^2.0",
+        "ernestdefoe/flarum-dev-kit": "^1.0",
+        "ernestdefoe/syllabus": "^1.7",
+        "flarum/gdpr": "^2.0"
+    },
+    "scripts": {
+        "test": [
+            "@test:integration"
+        ],
+        "test:integration": "phpunit -c tests/phpunit.integration.xml",
+        "test:setup": "@php tests/integration/setup.php",
+        "analyse:phpstan": "phpstan analyse"
+    },
+    "scripts-descriptions": {
+        "test": "Runs all tests.",
+        "test:integration": "Runs all integration tests.",
+        "test:setup": "Sets up a database for use with integration tests. Execute this only once.",
+        "analyse:phpstan": "Run static analysis"
+    },
+    "minimum-stability": "beta",
+    "prefer-stable": true,
+    "suggest": {
+        "ernestdefoe/syllabus": "Highlight, annotate and bookmark course lessons as well as posts.",
+        "ernestdefoe/verbatim": "Highlights skip the markers Verbatim adds to quoted passages.",
+        "flarum/gdpr": "Members' highlights, notes and bookmarks join their data export, and are erased with their account."
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://git.ernestdefoe.online/api/packages/ernestdefoe/composer"
+        }
+    ]
+}
